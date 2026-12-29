@@ -1,19 +1,21 @@
-import json
 import nonebot
-import sys
 from nonebot.adapters.onebot.v11.adapter import Adapter as ONEBOT_V11Adapter
-from nonebot.log import logger, default_filter
 from rich.align import Align
 from rich.console import Console
 from rich.panel import Panel
 from rich.text import Text
+
+"""
+import json
+import sys
+from nonebot.log import logger, default_filter
 from typing import Any
 
 
 def logo_startup(version: str) -> None:
     console = Console()
     console.clear()
-    logo: str = r"""
+    logo: str = r"
  _____    ______     ___  ______     ____        
 /_____/\ /_____/\   /__/\/_____/\   /___/\       
 \:::_:\ \\::::_\/_  \::\/\:::_ \ \  \_::\ \      
@@ -22,7 +24,7 @@ def logo_startup(version: str) -> None:
    \:\____/\/_____\/\::\/   \:\_\ \ \/__\: \__/\ 
     \_____\/\_____/          \_____\/\________\/ 
                                                  
-    """
+    "
     logo_text = Text(logo, style="#884499")
     info_text = Text.assemble(
         ("\n>_ After 25:00, keeps living.\n", "#884499"),
@@ -83,25 +85,26 @@ def get_configs() -> dict[str, Any]:
         input("Press Enter to quit...")
         sys.exit(1)
     return configs
+"""
 
 if __name__ == "__main__":
-    ver = "v-dev"
+    # ver = "v-dev"
 
-    init_log()
-    logo_startup(ver)
-    runtime_configs = get_configs()
+    # init_log()
+    # logo_startup(ver)
+    # runtime_configs = get_configs()
 
     nonebot.init(
-        version=ver,
+        # version=ver,
         driver="~fastapi",
         localstore_use_cwd=True,
         command_start={"/"},
         command_sep={" "},
-        **runtime_configs
+        # **runtime_configs
     )
     driver = nonebot.get_driver()
     driver.register_adapter(ONEBOT_V11Adapter)
 
-    import src.plugins.living
+    # import src.plugins.living
 
     nonebot.run()
